@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 
-function ProductCard({product}) {
+function ProductCard({product, addToCart}) {
     const [imageSrc, setImageSrc] = useState(null);
     const [title, setTitle] = useState(null);
     const [price, setPrice] = useState(null);
     const [description, setDescription] = useState(null);
+    const [amount, setAmount] = useState(1);
 
     useEffect(() => {
         async function getProduct(product) {
@@ -27,8 +28,16 @@ function ProductCard({product}) {
             <div>
                 <h3>{title}</h3>
                 <img src={imageSrc}/>
-                <p>{price}</p>
+                <p>€{price}</p>
                 <p>{description}</p>
+                <input
+                    type="number"
+                    value={amount}
+                    min="0" max="100" step="1"
+                    onChange={(e) => setAmount(Number(e.target.value))}
+                    />
+                <button onClick={() => addToCart(product, amount)}
+                >Add to Cart</button>
             </div>
             : <p>Loading...</p>
         }
