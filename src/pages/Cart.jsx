@@ -31,15 +31,23 @@ function Cart() {
             <p>Your cart is empty.</p>
         ) : (
         <div>
-            {[...cartContent.entries()].map(([product, quantity]) => (
-                <CartItem 
-                    key={product}
-                    product={product}
-                    quantity={quantity}
-                    updateQuantity={updateQuantity}
-                    removeFromCart={removeFromCart}
-                />
-            ))}
+            {[...cartContent.entries()].map(([product, quantity]) => {
+                const details = productDetails[product];
+                if (!details) return <p key={product}>Loading...</p>;
+
+                return (
+                    <CartItem 
+                        key={product}
+                        product={product}
+                        title={details.title}
+                        image={details.image}
+                        price={details.price}
+                        quantity={quantity}
+                        updateQuantity={updateQuantity}
+                        removeFromCart={removeFromCart}
+                    />
+                );
+            })}
             <h2>Total: €{total.toFixed(2)}</h2>
         </div>
         )};

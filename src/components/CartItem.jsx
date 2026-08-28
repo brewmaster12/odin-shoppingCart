@@ -1,26 +1,8 @@
-import { useEffect, useState } from "react"
-
-function CartItem({ product, quantity, updateQuantity, removeFromCart }) {
-    const [imageSrc, setImageSrc] = useState(null);
-    const [title, setTitle] = useState(null);
-    const [price, setPrice] = useState(null);
-
-    useEffect(() => {
-        async function getProduct() {
-            const res = await fetch(`https://fakestoreapi.com/products/${product}`);
-            const json = await res.json();
-            setImageSrc(json.image);
-            setTitle(json.title);
-            setPrice(json.price);
-        }
-        getProduct();
-    }, [product]);
-
-    if (!imageSrc) return <p>Loading...</p>;
-
+function CartItem({ product, title, image, price, quantity, updateQuantity, removeFromCart }) {
+    
     return (
         <div>
-            <img src={imageSrc} />
+            <img src={image} />
             <h3>{title}</h3>
             <p>€{price} each</p>
             <button onClick={() => updateQuantity(product, quantity - 1)}>-</button>
