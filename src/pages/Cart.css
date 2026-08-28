@@ -1,0 +1,7 @@
+.cart-total {
+  text-align: right;
+  font-family: var(--font-mono);
+  border-top: 2px solid var(--ink);
+  padding-top: 0.75rem;
+  margin-top: 1rem;
+}

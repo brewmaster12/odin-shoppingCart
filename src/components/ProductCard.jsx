@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import "./ProductCard.css"
 
 function ProductCard({product, addToCart}) {
     const [imageSrc, setImageSrc] = useState(null);
@@ -25,19 +26,21 @@ function ProductCard({product, addToCart}) {
     return (
         <>
         { imageSrc ? 
-            <div>
-                <h3>{title}</h3>
+            <div className="product-card">
                 <img src={imageSrc}/>
-                <p>€{price}</p>
-                <p>{description}</p>
-                <input
-                    type="number"
-                    value={amount}
-                    min="0" max="100" step="1"
-                    onChange={(e) => setAmount(Number(e.target.value))}
-                    />
-                <button onClick={() => addToCart(product, amount)}
-                >Add to Cart</button>
+                <h3>{title}</h3>
+                <p className="product-price">€{price}</p>
+                <p className="product-description">{description}</p>
+                <div className="product-controls">
+                    <input
+                        type="number"
+                        value={amount}
+                        min="0" max="100" step="1"
+                        onChange={(e) => setAmount(Number(e.target.value))}
+                        />
+                    <button className="add-to-cart" onClick={() => addToCart(product, amount)}
+                    >Add to Cart</button>
+                </div>
             </div>
             : <p>Loading...</p>
         }

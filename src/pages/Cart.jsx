@@ -1,6 +1,7 @@
 import { Link, useOutletContext } from "react-router"
 import { useEffect, useState } from "react";
 import CartItem from "../components/CartItem.jsx";
+import "./Cart.css"
 
 function Cart() {
     const { cartContent, updateQuantity, removeFromCart } = useOutletContext();
@@ -25,7 +26,7 @@ function Cart() {
     }, 0);
 
     return (
-        <>
+        <main className="page">
         <h1>Cart</h1>
         {cartContent.size === 0 ? (
             <p>Your cart is empty.</p>
@@ -36,7 +37,7 @@ function Cart() {
                 if (!details) return <p key={product}>Loading...</p>;
 
                 return (
-                    <CartItem 
+                    <CartItem
                         key={product}
                         product={product}
                         title={details.title}
@@ -48,11 +49,11 @@ function Cart() {
                     />
                 );
             })}
-            <h2>Total: €{total.toFixed(2)}</h2>
+            <h2 className="cart-total">Total: €{total.toFixed(2)}</h2>
         </div>
-        )};
+        )}
         <Link to="/">Click here to go back</Link>
-        </>
+        </main>
     )
 }
 
