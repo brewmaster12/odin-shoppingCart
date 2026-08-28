@@ -1,10 +1,48 @@
-import { Link } from "react-router"
+import { Link, useOutletContext } from "react-router"
+import { useEffect, useState } from "react";
+import CartItem from "../components/CartItem.jsx";
 
 function Cart() {
+    const { cartContent, updateQuantity, removeFromCart } = useOutletContext();
+    const [productDetails, setProductDetails] = useState({});
+
+    useEffect(() => {
+        async function fetchAll() {
+            const ids = [...cartContent.keys()];
+            const results = await Promise.all(
+                ids.map(id => fetch(`https://fakestoreapi.com/products/${id}`).then(r => r.json()))
+            );
+            const details = {};
+            results.forEach(p => { details[p.id] = p; });
+            setProductDetails(details);
+        }
+        if (cartContent.size > 0) fetchAll();
+    }, [cartContent]);
+
+    const total = [...cartContent.entries()].reduce((sum, [id, qty]) => {
+        const price = productDetails[id]?.price || 0;
+        return sum + price * qty
+    }, 0);
 
     return (
         <>
-        <div>"cart"</div>
+        <h1>Cart</h1>
+        {cartContent.size === 0 ? (
+            <p>Your cart is empty.</p>
+        ) : (
+        <div>
+            {[...cartContent.entries()].map(([product, quantity]) => (
+                <CartItem 
+                    key={product}
+                    product={product}
+                    quantity={quantity}
+                    updateQuantity={updateQuantity}
+                    removeFromCart={removeFromCart}
+                />
+            ))}
+            <h2>Total: €{total.toFixed(2)}</h2>
+        </div>
+        )};
         <Link to="/">Click here to go back</Link>
         </>
     )

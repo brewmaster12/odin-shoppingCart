@@ -9,15 +9,34 @@ function App() {
         setCartContent(prev => {
             const next = new Map(prev);
             next.set(product, (next.get(product) || 0) + Number(amount));
-            console.log(next);
             return next;
         });
     }
+  
+  function updateQuantity(product, amount) {
+    setCartContent(prev => {
+      const next = new Map(prev);
+          if (amount <= 0) {
+              next.delete(product);
+          } else {
+              next.set(product, amount);
+          }
+          return next;
+    });
+  }
+
+  function removeFromCart(product) {
+      setCartContent(prev => {
+          const next = new Map(prev);
+          next.delete(product);
+          return next;
+      });
+  }
 
   return (
     <>
       <Navbar cartContent={cartContent} />
-      <Outlet context={{ cartContent, addToCart }} />
+      <Outlet context={{ cartContent, addToCart, updateQuantity, removeFromCart }} />
     </>
   )
 }
